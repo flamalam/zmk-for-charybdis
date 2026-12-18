@@ -53,16 +53,6 @@
     keymap {
         compatible = "zmk,keymap";
 
-        /*
-         * BASE LAYER (0)
-         * ---------------------------------------------------------------------------------------------------------
-         * | ESC  |  1  |  2  |  3  |  4  |  5  |                   |  6  |  7  |  8  |  9  |  0  |    DEL    |
-         * | TAB  |  Q  |  W  |  E  |  R  |  T  |                   |  Y  |  U  |  I  |  O  |  P  |    \    |
-         * |M/MIN | A/G | S/A | D/C | F/S |  G  |                   |  H  | J/S | K/C | L/A | ;/G |    '    |
-         * |  =   |  Z  |  X  |  C  |  V  |  B  |                   |  N  |  M  |  ,  |  .  |  /  |    -    |
-         *                    | CW  |E/NAV| S/N |                   |BSPC | SPC |
-         *                          | MB1 | MB2 |                   |C+BS |
-         */
         base_layer {
             bindings = <
                 &kp ESC                        &kp N1       &kp N2       &kp N3        &kp N4          &kp N5                  &kp N6      &kp N7        &kp N8        &kp N9       &kp N0          &kp DEL
@@ -70,14 +60,10 @@
                 &win_max_min LG(DOWN) LG(UP)   &hm LGUI A   &hm LALT S   &hm LCTRL D   &hm LSHFT F     &kp G                   &kp H       &hm RSHFT J   &hm RCTRL K   &hm RALT L   &hm RGUI SEMI   &kp SQT
                 &kp EQUAL                      &kp Z        &kp X        &kp C         &kp V           &kp B                   &kp N       &kp M         &kp COMMA     &kp DOT      &kp FSLH        &kp MINUS
                                                                          &caps_word    &lt NAV ENTER   &scroll_num NUM SCROLL  &kp BSPC    &kp SPACE
-                                                                                       &mkp LCLK       &mkp RCLK               &kp LC(BSPC)
+                                                                                       &mkp MB1        &mkp MB2                &kp LC(BSPC)
             >;
         };
 
-        /*
-         * SCROLL LAYER (1)
-         * Tapped by Left Thumb Top-Right (&tog SCROLL).
-         */
         scroll_layer {
             bindings = <
                 &trans    &trans       &trans       &trans        &trans          &trans                  &trans      &trans        &trans        &trans       &trans          &trans
@@ -89,12 +75,6 @@
             >;
         };
 
-        /*
-         * NUMBERS LAYER (2)
-         * Activated while holding Left Thumb Top-Right (&mo NUM).
-         * Home row becomes 1-0: A=1, S=2, D=3, F=4, G=5, H=6, J=7, K=8, L=9, ;=0
-         * Bottom-left (Row 4, Col 1) = ~ (TILDE)
-         */
         num_layer {
             bindings = <
                 &trans    &trans       &trans       &trans        &trans          &trans                  &trans      &trans        &trans        &trans       &trans          &trans
@@ -106,20 +86,8 @@
             >;
         };
 
-        /*
-         * NAV & BRACKETS LAYER (3)
-         * Activated while holding Left Thumb Top-Center (&lt NAV ENTER).
-         * A=(, S=Prev App, D=Shift+Left, F=Left, G=Up, H=Down, J=Right, K=Shift+Right, L=Next App, ;=)
-         */
         nav_layer {
             bindings = <
                 &trans    &trans         &trans           &trans        &trans          &trans                  &trans      &trans        &trans        &trans         &trans          &trans
                 &trans    &trans         &trans           &trans        &trans          &trans                  &trans      &trans        &trans        &trans         &trans          &trans
-                &trans    &kp LPAR       &kp LA(LS(ESC))  &kp LS(LEFT)  &kp LEFT        &kp UP                  &kp DOWN    &kp RIGHT     &kp LS(RIGHT) &kp LA(ESC)    &kp RPAR        &trans
-                &trans    &trans         &trans           &trans        &trans          &trans                  &trans      &trans        &trans        &trans         &trans          &trans
-                                                          &trans        &trans          &trans                  &trans      &trans
-                                                                        &trans          &trans                  &trans
-            >;
-        };
-    };
-};
+                &trans    &kp LPAR       &kp LA(LS(ESC))
