@@ -60,7 +60,7 @@
                 &win_max_min LG(DOWN) LG(UP)   &hm LGUI A   &hm LALT S   &hm LCTRL D   &hm LSHFT F     &kp G                   &kp H       &hm RSHFT J   &hm RCTRL K   &hm RALT L   &hm RGUI SEMI   &kp SQT
                 &kp EQUAL                      &kp Z        &kp X        &kp C         &kp V           &kp B                   &kp N       &kp M         &kp COMMA     &kp DOT      &kp FSLH        &kp MINUS
                                                                          &caps_word    &lt NAV ENTER   &scroll_num NUM SCROLL  &kp BSPC    &kp SPACE
-                                                                                       &mkp MB1        &mkp MB2                &kp LC(BSPC)
+                                                                                       &mkp 1          &mkp 2                  &kp LC(BSPC)
             >;
         };
 
@@ -90,4 +90,11 @@
             bindings = <
                 &trans    &trans         &trans           &trans        &trans          &trans                  &trans      &trans        &trans        &trans         &trans          &trans
                 &trans    &trans         &trans           &trans        &trans          &trans                  &trans      &trans        &trans        &trans         &trans          &trans
-                &trans    &kp LPAR       &kp LA(LS(ESC))
+                &trans    &kp LPAR       &kp LA(LS(ESC))  &kp LS(LEFT)  &kp LEFT        &kp UP                  &kp DOWN    &kp RIGHT     &kp LS(RIGHT) &kp LA(ESC)    &kp RPAR        &trans
+                &trans    &trans         &trans           &trans        &trans          &trans                  &trans      &trans        &trans        &trans         &trans          &trans
+                                                          &trans        &trans          &trans                  &trans      &trans
+                                                                        &trans          &trans                  &trans
+            >;
+        };
+    };
+};
