@@ -14,6 +14,7 @@
         // GACS Home Row Mods (Left & Right)
         hm: homerow_mods {
             compatible = "zmk,behavior-hold-tap";
+            label = "HOMEROW_MODS";
             #binding-cells = <2>;
             flavor = "balanced";
             tapping-term-ms = <200>;
@@ -25,6 +26,7 @@
         // Tap = Forward Delete | Hold = Ctrl+Alt+Delete
         del_cad: delete_ctrl_alt_del {
             compatible = "zmk,behavior-hold-tap";
+            label = "DELETE_CTRL_ALT_DEL";
             #binding-cells = <2>;
             flavor = "tap-preferred";
             tapping-term-ms = <250>;
@@ -34,6 +36,7 @@
         // Tap = Maximize Window (Win+Up) | Hold = Restore Down / Minimize (Win+Down)
         win_max_min: window_maximize_minimize {
             compatible = "zmk,behavior-hold-tap";
+            label = "WIN_MAX_MIN";
             #binding-cells = <2>;
             flavor = "tap-preferred";
             tapping-term-ms = <200>;
@@ -43,6 +46,7 @@
         // Tap = Toggle Scroll Mode | Hold = Numbers Layer (NUM)
         scroll_num: scroll_toggle_num_hold {
             compatible = "zmk,behavior-hold-tap";
+            label = "SCROLL_NUM";
             #binding-cells = <2>;
             flavor = "balanced";
             tapping-term-ms = <200>;
