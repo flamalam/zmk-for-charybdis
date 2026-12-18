@@ -5,9 +5,11 @@
 #include <dt-bindings/zmk/pointing.h>
 
 #define BASE   0
-#define SCROLL 1
+#define SPARE  1
 #define NUM    2
 #define NAV    3
+#define MOUSE  4
+#define SCROLL 5
 
 / {
     behaviors {
@@ -66,13 +68,13 @@
             >;
         };
 
-        scroll_layer {
+        spare_layer {
             bindings = <
                 &trans    &trans       &trans       &trans        &trans          &trans                  &trans      &trans        &trans        &trans       &trans          &trans
                 &trans    &trans       &trans       &trans        &trans          &trans                  &trans      &trans        &trans        &trans       &trans          &trans
                 &trans    &trans       &trans       &trans        &trans          &trans                  &trans      &trans        &trans        &trans       &trans          &trans
                 &trans    &trans       &trans       &trans        &trans          &trans                  &trans      &trans        &trans        &trans       &trans          &trans
-                                                    &trans        &trans          &tog SCROLL             &trans      &trans
+                                                    &trans        &trans          &trans                  &trans      &trans
                                                                   &trans          &trans                  &trans
             >;
         };
@@ -96,6 +98,28 @@
                 &trans    &trans         &trans           &trans        &trans          &trans                  &trans      &trans        &trans        &trans         &trans          &trans
                                                           &trans        &trans          &trans                  &trans      &trans
                                                                         &trans          &trans                  &trans
+            >;
+        };
+
+        mouse_layer {
+            bindings = <
+                &trans    &trans       &trans       &trans        &trans          &trans                  &trans      &trans        &trans        &trans       &trans          &trans
+                &trans    &trans       &trans       &trans        &trans          &trans                  &trans      &trans        &trans        &trans       &trans          &trans
+                &trans    &trans       &trans       &trans        &trans          &trans                  &trans      &trans        &trans        &trans       &trans          &trans
+                &trans    &trans       &trans       &trans        &trans          &trans                  &trans      &trans        &trans        &trans       &trans          &trans
+                                                    &trans        &trans          &trans                  &trans      &trans
+                                                                  &trans          &trans                  &trans
+            >;
+        };
+
+        scroll_layer {
+            bindings = <
+                &trans    &trans       &trans       &trans        &trans          &trans                  &trans      &trans        &trans        &trans       &trans          &trans
+                &trans    &trans       &trans       &trans        &trans          &trans                  &trans      &trans        &trans        &trans       &trans          &trans
+                &trans    &trans       &trans       &trans        &trans          &trans                  &trans      &trans        &trans        &trans       &trans          &trans
+                &trans    &trans       &trans       &trans        &trans          &trans                  &trans      &trans        &trans        &trans       &trans          &trans
+                                                    &trans        &trans          &trans                  &trans      &trans
+                                                                  &trans          &trans                  &trans
             >;
         };
     };
