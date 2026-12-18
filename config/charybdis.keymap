@@ -10,19 +10,6 @@
 #define NAV    3
 
 / {
-    macros {
-        // Macro for Ctrl + Alt + Delete
-        cad: ctrl_alt_del {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings
-                = <&macro_press &kp LCTRL &kp LALT>
-                , <&macro_tap &kp DEL>
-                , <&macro_release &kp LCTRL &kp LALT>
-                ;
-        };
-    };
-
     behaviors {
         // GACS Home Row Mods (Left & Right)
         hm: homerow_mods {
@@ -41,7 +28,7 @@
             #binding-cells = <2>;
             flavor = "tap-preferred";
             tapping-term-ms = <250>;
-            bindings = <&cad>, <&kp>;
+            bindings = <&kp>, <&kp>;
         };
 
         // Tap = Maximize Window (Win+Up) | Hold = Restore Down / Minimize (Win+Down)
@@ -78,7 +65,7 @@
          */
         base_layer {
             bindings = <
-                &kp ESC                        &kp N1       &kp N2       &kp N3        &kp N4          &kp N5                  &kp N6      &kp N7        &kp N8        &kp N9       &kp N0          &del_cad 0 DEL
+                &kp ESC                        &kp N1       &kp N2       &kp N3        &kp N4          &kp N5                  &kp N6      &kp N7        &kp N8        &kp N9       &kp N0          &del_cad LC(LA(DEL)) DEL
                 &kp TAB                        &kp Q        &kp W        &kp E         &kp R           &kp T                   &kp Y       &kp U         &kp I         &kp O        &kp P           &kp BSLH
                 &win_max_min LG(DOWN) LG(UP)   &hm LGUI A   &hm LALT S   &hm LCTRL D   &hm LSHFT F     &kp G                   &kp H       &hm RSHFT J   &hm RCTRL K   &hm RALT L   &hm RGUI SEMI   &kp SQT
                 &kp EQUAL                      &kp Z        &kp X        &kp C         &kp V           &kp B                   &kp N       &kp M         &kp COMMA     &kp DOT      &kp FSLH        &kp MINUS
@@ -135,5 +122,4 @@
             >;
         };
     };
-};
 };
